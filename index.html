@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic Tĩnh: Sinh Lý Vận Chuyển Qua Màng Tế Bào</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@1.4.0"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f9ff;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 320px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #0284c7, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease, transform 0.5s ease;
+            border: 1px solid #e0f2fe;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .card.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.08);
+        }
+        .icon-bg {
+            background-color: #e0f2fe;
+            color: #0369a1;
+            border-radius: 50%;
+            padding: 0.75rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+        .static-btn {
+            background: linear-gradient(to right, #84cc16, #4d7c0f);
+            color: white;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+        .static-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(132, 204, 22, 0.4);
+        }
+        .collapsible-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .collapsible-content.show {
+            max-height: 1000px; /* Large enough to fit content */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .quiz-option {
+            display: block;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 0.5rem;
+            margin-top: 0.5rem;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .quiz-option:hover {
+            background-color: #f1f5f9;
+        }
+        .quiz-feedback {
+            margin-top: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+        }
+        .quiz-feedback.correct {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+        .quiz-feedback.incorrect {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fca5a5;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-16 card">
+            <h1 class="text-4xl md:text-6xl font-black gradient-text tracking-tight">Cánh Cổng Của Sự Sống</h1>
+            <p class="text-lg md:text-xl text-slate-600 mt-4 max-w-3xl mx-auto">Khám phá hành trình kỳ diệu của các chất qua màng tế bào – hàng rào sống động quyết định sự tồn tại và chức năng của mọi tế bào.</p>
+        </header>
+
+        <main class="space-y-20">
+
+            <section id="structure" class="card">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900">1. Cấu Trúc Nền Tảng: Mô Hình Khảm Lỏng</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Màng tế bào là một cấu trúc linh hoạt, được cấu tạo từ các thành phần khác nhau, liên tục chuyển động và tương tác để thực hiện vô số chức năng phức tạp.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-8 items-center">
+                    <div class="lg:col-span-3">
+                        <h3 class="text-xl font-bold text-center mb-4 text-slate-800">Mô Hình Khảm Lỏng Chi Tiết</h3>
+                        <div class="bg-sky-50 p-4 rounded-lg border border-sky-200">
+                            <div class="relative h-48 w-full overflow-hidden">
+                                <div class="absolute top-0 w-full text-center text-sky-700 font-semibold">Dịch ngoại bào</div>
+                                <div class="absolute top-8 w-full flex justify-around">
+                                    <div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div>
+                                </div>
+                                <div class="absolute top-12 w-full flex justify-around">
+                                    <div class="h-8 border-l-2 border-yellow-400 transform -rotate-12"></div>
+                                    <div class="h-8 border-l-2 border-yellow-400 transform rotate-12"></div>
+                                </div>
+                                <div class="absolute top-8 left-1/2 -translate-x-1/2 w-24 h-32 bg-pink-400 rounded-xl shadow-lg flex items-center justify-center text-white font-bold text-sm">Protein Xuyên Màng</div>
+                                <div class="absolute top-20 left-1/4 w-4 h-8 bg-green-400 rounded-full -rotate-45"></div>
+                                <div class="absolute top-20 right-1/4 w-4 h-8 bg-green-400 rounded-full rotate-45"></div>
+                                <div class="absolute bottom-8 w-full flex justify-around">
+                                    <div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div><div class="w-4 h-4 bg-sky-500 rounded-full"></div>
+                                </div>
+                                <div class="absolute bottom-0 w-full text-center text-sky-700 font-semibold">Dịch nội bào</div>
+                            </div>
+                        </div>
+                         <p class="text-sm text-slate-600 mt-4">Màng gồm lớp kép phospholipid (đầu ưa nước quay ra, đuôi kỵ nước quay vào), cholesterol (màu xanh lá) xen kẽ để điều hòa độ lỏng, và các protein (màu hồng) xuyên màng hoặc bám rìa, đóng vai trò kênh, bơm, thụ thể.</p>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <h3 class="text-xl font-bold text-center mb-4 text-slate-800">Thành Phần Cấu Tạo (%)</h3>
+                        <div class="chart-container h-64 md:h-72">
+                            <canvas id="compositionChart"></canvas>
+                        </div>
+                        <p class="text-sm text-slate-600 mt-4">Tỷ lệ các thành phần màng thay đổi tùy theo chức năng. Màng ty thể giàu protein cho chuyển hóa, màng tế bào Schwann giàu lipid để cách điện.</p>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="static-btn" data-toggle="collapse" data-target="#quiz-structure">✨ Thử thách kiến thức</button>
+                    <div id="quiz-structure" class="collapsible-content text-left mt-4 p-4 bg-slate-50 rounded-lg border">
+                        <!-- Quiz content generated here -->
+                        <div class="quiz-item mb-4">
+                            <p class="font-semibold">1. Thành phần nào của màng tế bào có vai trò chính trong việc điều hòa độ lỏng và ổn định cấu trúc?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Cholesterol.</p><p><b>Giải thích:</b> Cholesterol xen kẽ vào lớp phospholipid, hoạt động như một "chất đệm" độ lỏng, ngăn màng quá lỏng ở nhiệt độ cao hoặc quá cứng ở nhiệt độ thấp.</p></div>
+                        </div>
+                        <div class="quiz-item">
+                            <p class="font-semibold">2. Một tế bào có chức năng chuyển hóa năng lượng cao (ví dụ: tế bào cơ tim) sẽ có đặc điểm màng ty thể như thế nào?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Tỷ lệ protein rất cao.</p><p><b>Giải thích:</b> Màng trong ty thể chứa nhiều protein là các enzyme và phức hợp của chuỗi hô hấp tế bào, cần thiết cho việc sản xuất ATP.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="passive-transport" class="card">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900">2. Vận Chuyển Thụ Động: Thuận Theo Dòng Chảy</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Các chất di chuyển từ nơi có nồng độ cao đến thấp mà không cần tế bào tiêu tốn năng lượng ATP.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-slate-800">Khuếch Tán & Thẩm Thấu</h3>
+                        <p class="text-sm text-slate-600 mb-4">Các chất tan trong lipid (O₂, CO₂) khuếch tán đơn thuần qua màng. Nước di chuyển qua màng theo cơ chế thẩm thấu, chủ yếu qua các kênh đặc hiệu gọi là Aquaporin.</p>
+                        <div class="p-4 border-2 border-dashed border-cyan-200 rounded-lg text-center">
+                            <h4 class="font-bold text-lg text-cyan-800">Thẩm thấu</h4>
+                            <div class="text-5xl my-2">💧</div>
+                            <p class="text-xs text-slate-500">Nước di chuyển từ nơi có nồng độ chất tan thấp (nhiều nước) đến nơi có nồng độ chất tan cao (ít nước).</p>
+                        </div>
+                    </div>
+                     <div>
+                        <h3 class="text-xl font-bold text-center mb-4 text-slate-800">Khuếch Tán Được Thuận Hóa</h3>
+                        <p class="text-sm text-slate-600 mb-4">Các chất không tan trong lipid (glucose, ion) cần "cổng" là các protein mang hoặc kênh protein để đi qua.</p>
+                        <div class="p-4 border-2 border-dashed border-cyan-200 rounded-lg text-center">
+                             <h4 class="font-bold text-lg text-cyan-800">Giới hạn Vmax</h4>
+                             <div class="text-5xl my-2">🚦</div>
+                             <p class="text-xs text-slate-500">Tốc độ bị giới hạn bởi số lượng protein vận chuyển. Khi tất cả đều bận, tốc độ đạt tối đa (Vmax).</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-8">
+                    <button class="static-btn" data-toggle="collapse" data-target="#quiz-passive">✨ Thử thách kiến thức</button>
+                    <div id="quiz-passive" class="collapsible-content text-left mt-4 p-4 bg-slate-50 rounded-lg border">
+                        <!-- Quiz content generated here -->
+                        <div class="quiz-item mb-4">
+                            <p class="font-semibold">1. Tại sao tốc độ khuếch tán được thuận hóa lại có giới hạn Vmax?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Do số lượng protein mang là hữu hạn.</p><p><b>Giải thích:</b> Khi tất cả các protein mang đều đang "bận" vận chuyển, tốc độ không thể tăng thêm dù nồng độ chất có tăng.</p></div>
+                        </div>
+                        <div class="quiz-item">
+                            <p class="font-semibold">2. Nước di chuyển qua màng tế bào theo cơ chế thẩm thấu là đi từ:</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Nơi có nồng độ chất tan thấp đến nơi có nồng độ chất tan cao.</p><p><b>Giải thích:</b> Nước di chuyển để "pha loãng" khu vực có nồng độ chất tan cao hơn, nhằm cân bằng áp suất thẩm thấu hai bên màng.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="active-transport" class="card">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900">3. Vận Chuyển Tích Cực: Ngược Dòng Năng Lượng</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Tế bào phải "trả giá" bằng năng lượng ATP để di chuyển các chất ngược chiều nồng độ, tạo ra sự chênh lệch thiết yếu cho sự sống.</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="text-center">
+                        <div class="icon-bg mx-auto"><span class="text-2xl">⚡️</span></div>
+                        <h3 class="text-xl font-bold text-slate-800">Nguyên Phát: Bơm Na⁺-K⁺</h3>
+                        <p class="text-sm text-slate-600 mt-2">Dùng ATP trực tiếp bơm 3 Na⁺ ra ngoài và 2 K⁺ vào trong. Đây là "nhà máy điện" tạo ra gradient nồng độ và điện thế màng, kiểm soát thể tích tế bào.</p>
+                        <div class="mt-4">
+                            <button class="static-btn" data-toggle="collapse" data-target="#explain-pump">✨ Giải thích đơn giản</button>
+                             <div id="explain-pump" class="collapsible-content text-left mt-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                                <p>Hãy tưởng tượng bơm Na⁺-K⁺ như một người gác cổng không bao giờ ngủ ở cửa một bữa tiệc đông đúc (tế bào). Người gác cổng này liên tục đẩy 3 vị khách không mời (ion Na⁺) ra ngoài và chỉ cho phép 2 vị khách có vé (ion K⁺) vào trong. Để làm được việc này, người gác cổng phải dùng năng lượng (ATP). Hành động này không chỉ giữ cho bữa tiệc không quá đông (kiểm soát thể tích tế bào) mà còn tạo ra một không khí "háo hức" bên ngoài (gradient Na⁺), năng lượng này sau đó được dùng để "kéo" những vị khách quan trọng khác (như glucose) vào bữa tiệc.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        <div class="icon-bg mx-auto"><span class="text-2xl">🔗</span></div>
+                        <h3 class="text-xl font-bold text-slate-800">Thứ Phát: Symport</h3>
+                        <p class="text-sm text-slate-600 mt-2">Tận dụng năng lượng từ gradient Na⁺ để "kéo" chất khác (như glucose) vào tế bào cùng chiều. Ví dụ: SGLT1 ở ruột.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="icon-bg mx-auto"><span class="text-2xl">🔄</span></div>
+                        <h3 class="text-xl font-bold text-slate-800">Thứ Phát: Antiport</h3>
+                        <p class="text-sm text-slate-600 mt-2">Dùng gradient Na⁺ để đẩy một chất khác (như Ca²⁺, H⁺) ra khỏi tế bào theo chiều ngược lại. Ví dụ: bộ trao đổi Na⁺-Ca²⁺ ở cơ tim.</p>
+                    </div>
+                </div>
+                 <div class="text-center mt-8">
+                    <button class="static-btn" data-toggle="collapse" data-target="#quiz-active">✨ Thử thách kiến thức</button>
+                    <div id="quiz-active" class="collapsible-content text-left mt-4 p-4 bg-slate-50 rounded-lg border">
+                        <div class="quiz-item mb-4">
+                            <p class="font-semibold">1. Nguồn năng lượng trực tiếp cho vận chuyển tích cực thứ phát (ví dụ: đồng vận chuyển Na+-glucose) là gì?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Gradient nồng độ của ion Na⁺.</p><p><b>Giải thích:</b> Năng lượng được giải phóng khi Na⁺ chảy thuận chiều gradient được dùng để "kéo" glucose đi ngược chiều gradient của nó.</p></div>
+                        </div>
+                        <div class="quiz-item">
+                            <p class="font-semibold">2. Bơm Na⁺-K⁺-ATPase bơm 3 ion Na⁺ ra ngoài và 2 ion K⁺ vào trong. Điều này có tác dụng gì?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Cả A và B đều đúng (A: Tạo ra điện thế màng âm bên trong, B: Kiểm soát thể tích tế bào).</p><p><b>Giải thích:</b> Việc bơm ròng một ion dương ra ngoài làm bên trong màng âm hơn và giúp đẩy nước ra ngoài, chống lại sự trương phồng của tế bào.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="potential" class="card">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900">4. Điện Thế Màng & Điện Thế Hoạt Động</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Sự chênh lệch ion do vận chuyển tích cực tạo ra điện thế nghỉ. Sự thay đổi đột ngột tính thấm của màng với ion tạo ra điện thế hoạt động - ngôn ngữ của hệ thần kinh.</p>
+                </div>
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-center text-slate-800 flex-grow mb-2 sm:mb-0">Các Giai Đoạn Của Một Xung Thần Kinh</h3>
+                        <button class="static-btn" data-toggle="collapse" data-target="#explain-potential">✨ Giải thích đơn giản</button>
+                    </div>
+                     <div id="explain-potential" class="collapsible-content text-left mb-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                        <p>Hãy hình dung điện thế hoạt động như một làn sóng "La Ola" trên sân vận động. Khi có một kích thích đủ mạnh (một bàn thắng), các cổ động viên ở một khu vực (kênh Na⁺) đồng loạt đứng dậy (mở ra), tạo nên một làn sóng cao (khử cực, điện thế dương). Ngay sau đó, họ ngồi xuống (kênh Na⁺ đóng) và một nhóm khác (kênh K⁺) đứng dậy rồi ngồi xuống từ từ (tái phân cực và ưu phân cực). Làn sóng này lan truyền dọc khắp sân vận động (sợi trục thần kinh) mà không yếu đi, truyền đi một thông điệp rõ ràng.</p>
+                    </div>
+                    <div class="chart-container h-96 md:h-[450px]">
+                        <canvas id="actionPotentialChart"></canvas>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-4">Điện thế hoạt động là một chuỗi sự kiện "tất cả hoặc không có gì": Kích thích đạt ngưỡng -> Kênh Na⁺ mở ồ ạt gây khử cực -> Kênh Na⁺ đóng, kênh K⁺ mở gây tái phân cực -> Kênh K⁺ đóng chậm gây ưu phân cực -> Bơm Na⁺-K⁺ lập lại trạng thái nghỉ.</p>
+                </div>
+                 <div class="text-center mt-8">
+                    <button class="static-btn" data-toggle="collapse" data-target="#quiz-potential">✨ Thử thách kiến thức</button>
+                    <div id="quiz-potential" class="collapsible-content text-left mt-4 p-4 bg-slate-50 rounded-lg border">
+                        <div class="quiz-item mb-4">
+                            <p class="font-semibold">1. Giai đoạn khử cực của điện thế hoạt động chủ yếu do dòng ion nào gây ra?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Dòng Na⁺ đi vào tế bào.</p><p><b>Giải thích:</b> Khi có kích thích đạt ngưỡng, các kênh Na⁺ mở ồ ạt, làm ion Na⁺ dương tràn vào tế bào, khiến điện thế màng trở nên dương.</p></div>
+                        </div>
+                        <div class="quiz-item">
+                            <p class="font-semibold">2. Điện thế nghỉ của màng tế bào thần kinh được duy trì chủ yếu bởi yếu tố nào?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Sự rò rỉ của ion K⁺ ra ngoài qua các kênh K⁺ luôn mở và hoạt động của bơm Na⁺-K⁺.</p><p><b>Giải thích:</b> Màng tế bào khi nghỉ rất thấm với K⁺, ion này có xu hướng đi ra ngoài làm bên trong âm hơn. Bơm Na⁺-K⁺ góp phần duy trì gradient này.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="clinical" class="card">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-slate-900">5. Góc Nhìn Lâm Sàng: Khi Cánh Cổng Trục Trặc</h2>
+                    <p class="mt-2 text-slate-600 max-w-2xl mx-auto">Rối loạn các cơ chế vận chuyển qua màng là nguyên nhân sâu xa của nhiều bệnh lý phổ biến.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="border-l-4 border-red-500 p-4 rounded bg-white">
+                        <div class="icon-bg"><span class="text-2xl">💧</span></div>
+                        <h3 class="text-xl font-bold text-red-600 mb-2">Bệnh Tả</h3>
+                        <p class="text-slate-700">Độc tố tả làm tăng hoạt động kênh Cl⁻, gây bài tiết ồ ạt Cl⁻ và nước vào lòng ruột. ORS (chứa Na⁺ và Glucose) kích thích SGLT1 để tái hấp thu nước.</p>
+                    </div>
+                    <div class="border-l-4 border-yellow-500 p-4 rounded bg-white">
+                        <div class="icon-bg"><span class="text-2xl">🍬</span></div>
+                        <h3 class="text-xl font-bold text-yellow-600 mb-2">Đái Tháo Đường</h3>
+                        <p class="text-slate-700">Thiếu insulin làm giảm kênh GLUT4 (cơ, mỡ). Nồng độ glucose máu cao làm bão hòa kênh SGLT2 ở thận, gây glucose niệu.</p>
+                    </div>
+                    <div class="border-l-4 border-purple-500 p-4 rounded bg-white">
+                        <div class="icon-bg"><span class="text-2xl">🧬</span></div>
+                        <h3 class="text-xl font-bold text-purple-600 mb-2">Xơ Nang (Cystic Fibrosis)</h3>
+                        <p class="text-slate-700">Do đột biến gen CFTR (một kênh Cl⁻), ion Cl⁻ không được vận chuyển ra ngoài đúng cách, làm cho chất nhầy ở phổi, tụy trở nên đặc, dính.</p>
+                         <div class="mt-4">
+                            <button class="static-btn" data-toggle="collapse" data-target="#explain-cf">✨ Tìm hiểu thêm</button>
+                            <div id="explain-cf" class="collapsible-content text-left mt-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                                <p>Hãy coi kênh CFTR như một cánh cửa nhỏ trên bề mặt tế bào (đặc biệt ở phổi, tụy) có nhiệm vụ đẩy ion Cl⁻ ra ngoài, kéo theo nước để làm loãng lớp chất nhầy. Ở bệnh nhân xơ nang, cánh cửa này bị kẹt hoặc không có. Kết quả là Cl⁻ và nước không thoát ra được, làm cho lớp chất nhầy bên ngoài trở nên đặc quánh và dính như keo. Chất nhầy đặc này làm tắc nghẽn đường thở, tạo môi trường cho vi khuẩn phát triển và ngăn cản enzyme tụy đến ruột để tiêu hóa thức ăn.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                 <div class="text-center mt-8">
+                    <button class="static-btn" data-toggle="collapse" data-target="#quiz-clinical">✨ Thử thách kiến thức</button>
+                    <div id="quiz-clinical" class="collapsible-content text-left mt-4 p-4 bg-slate-50 rounded-lg border">
+                        <div class="quiz-item mb-4">
+                            <p class="font-semibold">1. Trong bệnh tả, dung dịch ORS (chứa Na⁺ và glucose) có tác dụng bù nước nhờ kích thích hoạt động của protein nào?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> SGLT1 (Đồng vận chuyển Na⁺-glucose).</p><p><b>Giải thích:</b> Việc hấp thu đồng thời Na⁺ và glucose qua SGLT1 sẽ tạo ra một gradient thẩm thấu mạnh, kéo nước từ lòng ruột vào cơ thể.</p></div>
+                        </div>
+                        <div class="quiz-item">
+                            <p class="font-semibold">2. Đột biến gen mã hóa kênh CFTR gây ra bệnh xơ nang. Kênh này chịu trách nhiệm vận chuyển ion nào?</p>
+                            <div class="quiz-feedback correct"><p><b>Đáp án đúng:</b> Ion Cl⁻.</p><p><b>Giải thích:</b> Kênh CFTR bị lỗi làm giảm bài tiết Cl⁻, dẫn đến chất nhầy bị cô đặc, gây ra các triệu chứng của bệnh.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="text-center mt-20 pt-8 border-t border-slate-200 card">
+            <p class="text-base font-semibold text-slate-700">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+        </footer>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            // --- Chart Rendering ---
+            const colorPalette = {
+                primary: '#0ea5e9', // sky-500
+                secondary: '#06b6d4', // cyan-500
+                accent1: '#67e8f9', // cyan-300
+                text: '#334155' // slate-700
+            };
+
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { labels: { color: colorPalette.text, font: { family: "'Inter', sans-serif" } } },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                return Array.isArray(label) ? label.join(' ') : label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: { ticks: { color: colorPalette.text, font: { family: "'Inter', sans-serif" } }, grid: { display: false } },
+                    y: { ticks: { color: colorPalette.text, font: { family: "'Inter', sans-serif" } }, grid: { color: '#e2e8f0' } }
+                }
+            };
+            
+            new Chart(document.getElementById('compositionChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Lipid (~48%)', 'Protein (~50%)', 'Carbohydrate (2-10%)'],
+                    datasets: [{
+                        label: 'Thành phần',
+                        data: [48, 50, 2],
+                        backgroundColor: [colorPalette.primary, colorPalette.secondary, colorPalette.accent1],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: { ...defaultChartOptions, scales: { x: { display: false }, y: { display: false } } }
+            });
+            
+            const apChartCtx = document.getElementById('actionPotentialChart');
+            if(apChartCtx) {
+                new Chart(apChartCtx, {
+                    type: 'line',
+                    data: {
+                        labels: ['0', '1', '2', '3', '4', '5'],
+                        datasets: [{
+                            label: 'Điện thế màng',
+                            data: [-70, -70, 30, -80, -70, -70],
+                            borderColor: colorPalette.primary,
+                            backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            borderWidth: 3
+                        }]
+                    },
+                    options: {
+                        ...defaultChartOptions,
+                        scales: {
+                            y: { title: { display: true, text: 'Điện thế (mV)', color: colorPalette.text }, min: -100, max: 50 },
+                            x: { title: { display: true, text: 'Thời gian (ms)', color: colorPalette.text } }
+                        },
+                        plugins: {
+                            ...defaultChartOptions.plugins,
+                            annotation: {
+                                annotations: {
+                                    threshold: { type: 'line', yMin: -55, yMax: -55, borderColor: '#f97316', borderWidth: 2, borderDash: [6, 6], label: { content: 'Ngưỡng (-55mV)', enabled: true, position: 'start', backgroundColor: '#f97316' } },
+                                    resting: { type: 'line', yMin: -70, yMax: -70, borderColor: '#84cc16', borderWidth: 2, borderDash: [6, 6], label: { content: 'Nghỉ (-70mV)', enabled: true, position: 'end', backgroundColor: '#84cc16' } },
+                                    depolarization: { type: 'label', xValue: 1.5, yValue: 0, content: ['Khử cực', '(Na⁺ vào)'], font: { size: 12 }, color: '#ef4444' },
+                                    repolarization: { type: 'label', xValue: 2.5, yValue: 0, content: ['Tái phân cực', '(K⁺ ra)'], font: { size: 12 }, color: '#3b82f6' },
+                                    hyperpolarization: { type: 'label', xValue: 3.5, yValue: -85, content: ['Ưu phân cực'], font: { size: 12 }, color: '#8b5cf6' }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // --- Interactive UI Logic ---
+
+            // Collapsible sections
+            const collapseButtons = document.querySelectorAll('[data-toggle="collapse"]');
+            collapseButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetId = button.dataset.target;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.classList.toggle('show');
+                    }
+                });
+            });
+
+            // Scroll animations
+            const animatedCards = document.querySelectorAll('.card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+
+            animatedCards.forEach(card => {
+                observer.observe(card);
+            });
+        });
+    </script>
+
+</body>
+</html>
